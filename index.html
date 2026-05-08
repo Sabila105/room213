@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ROOM 213</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:black;
+overflow:hidden;
+font-family:'Cinzel', serif;
+color:white;
+height:100vh;
+width:100%;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+}
+
+.hidden{
+display:none;
+}
+
+/* ================= OPENING ================= */
+
+#opening{
+background:black;
+overflow:hidden;
+}
+
+.bg{
+position:absolute;
+width:100%;
+height:100%;
+background:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=2070');
+background-size:cover;
+background-position:center;
+filter:brightness(0.25) blur(2px);
+animation:zoom 18s linear infinite alternate;
+}
+
+.vignette{
+position:absolute;
+width:100%;
+height:100%;
+box-shadow:inset 0 0 260px black;
+}
+
+.grain{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0.07;
+background-image:url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+animation:grain 0.4s infinite;
+}
+
+.flicker{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(120,0,0,0.05);
+animation:flicker 5s infinite;
+}
+
+.shadowMove{
+position:absolute;
+width:35%;
+height:100%;
+background:rgba(0,0,0,0.4);
+filter:blur(40px);
+left:-40%;
+animation:shadowMove 15s linear infinite;
+}
+
+.mainContent{
+position:relative;
+z-index:10;
+height:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.roomNumber{
+position:absolute;
+right:6%;
+top:50%;
+transform:translateY(-50%);
+font-size:220px;
+font-weight:900;
+color:rgba(120,0,0,0.15);
+letter-spacing:15px;
+user-select:none;
+}
+
+.title{
+font-family:'Creepster', cursive;
+font-size:140px;
+color:#7a0000;
+text-shadow:0 0 12px #7a0000, 0 0 30px rgba(120,0,0,0.8);
+letter-spacing:10px;
+animation:titleReveal 4s ease;
+}
+
+.bloodLine{
+width:430px;
+height:3px;
+background:linear-gradient(to right, transparent, darkred, transparent);
+margin-top:10px;
+margin-bottom:35px;
+animation:pulse 2s infinite;
+}
+
+.subtitle{
+letter-spacing:8px;
+font-size:12px;
+color:#9f9f9f;
+margin-bottom:60px;
+opacity:0.7;
+}
+
+.btns{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+button{
+cursor:pointer;
+font-family:'Cinzel', serif;
+}
+
+.startBtn, .howBtn{
+width:300px;
+height:60px;
+background:rgba(0,0,0,0.2);
+backdrop-filter:blur(4px);
+letter-spacing:6px;
+font-size:14px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+.startBtn{
+border:1px solid rgba(120,0,0,0.5);
+color:#ddd;
+}
+
+.startBtn:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px rgba(120,0,0,0.7);
+border-color:#990000;
+color:white;
+}
+
+.startBtn::before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+left:0;
+top:100%;
+background:linear-gradient(to bottom, transparent, rgba(120,0,0,0.7));
+transition:0.5s;
+}
+
+.startBtn:hover::before{
+top:0;
+}
+
+.howBtn{
+border:1px solid rgba(255,255,255,0.08);
+color:#666;
+}
+
+.howBtn:hover{
+color:#ccc;
+border-color:#666;
+}
+
+.footer{
+position:absolute;
+bottom:35px;
+font-size:11px;
+letter-spacing:4px;
+color:#555;
+}
+
+.bloodFlash{
+position:absolute;
+width:100%;
+height:100%;
+background:radial-gradient(circle, rgba(120,0,0,0.8), transparent);
+opacity:0;
+pointer-events:none;
+z-index:100;
+}
+
+/* ================= INTRO ================= */
+
+#intro{
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:40px;
+}
+
+.timeText{
+font-size:80px;
+letter-spacing:10px;
+color:#ddd;
+margin-bottom:40px;
+opacity:0;
+animation:fadeIn 3s forwards;
+}
+
+.storyText{
+max-width:700px;
+font-size:24px;
+line-height:2;
+color:#cfcfcf;
+opacity:0;
+}
+
+/* ================= GAME ================= */
+
+#game{
+background:black;
+overflow:hidden;
+}
+
+.gameBg{
+position:absolute;
+width:100%;
+height:100%;
+background:url('https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1974');
+background-size:cover;
+background-position:center;
+filter:brightness(0.18) blur(2px);
+animation:zoom 20s linear infinite alternate;
+}
+
+.gameOverlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.55);
+}
+
+.gameContainer{
+position:relative;
+z-index:5;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.topBar{
+position:absolute;
+top:35px;
+left:40px;
+right:40px;
+display:flex;
+justify-content:space-between;
+font-size:20px;
+}
+
+.hp{
+color:#8b0000;
+letter-spacing:4px;
+}
+
+.timer{
+font-family:monospace;
+color:#bbb;
+}
+
+.questionBox{
+width:75%;
+max-width:850px;
+background:rgba(0,0,0,0.35);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(5px);
+padding:60px;
+text-align:center;
+box-shadow:0 0 40px rgba(0,0,0,0.7);
+}
+
+.question{
+font-size:34px;
+line-height:1.7;
+margin-bottom:50px;
+color:#f0f0f0;
+min-height:120px;
+}
+
+.answers{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.answerBtn{
+background:rgba(0,0,0,0.4);
+border:1px solid rgba(120,0,0,0.25);
+color:#ccc;
+padding:20px;
+font-size:16px;
+letter-spacing:3px;
+transition:0.3s;
+}
+
+.answerBtn:hover{
+transform:translateX(8px);
+background:rgba(120,0,0,0.2);
+color:white;
+box-shadow:0 0 20px rgba(120,0,0,0.3);
+}
+
+.disturbance{
+position:absolute;
+bottom:30px;
+font-size:12px;
+letter-spacing:6px;
+color:#700;
+opacity:0;
+transition:0.5s;
+}
+
+/* ================= END ================= */
+
+#ending{
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:30px;
+}
+
+.endTitle{
+font-size:90px;
+margin-bottom:20px;
+font-family:'Creepster', cursive;
+color:#7a0000;
+}
+
+.endText{
+font-size:24px;
+max-width:700px;
+line-height:1.8;
+color:#ccc;
+}
+
+.restartBtn{
+margin-top:50px;
+padding:18px 40px;
+background:black;
+border:1px solid darkred;
+color:white;
+letter-spacing:5px;
+}
+
+.restartBtn:hover{
+background:darkred;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes zoom{
+0%{transform:scale(1);}
+100%{transform:scale(1.08);}
+}
+
+@keyframes grain{
+0%{transform:translate(0,0);}
+25%{transform:translate(-5%,5%);}
+50%{transform:translate(5%,-5%);}
+75%{transform:translate(-3%,3%);}
+100%{transform:translate(0,0);}
+}
+
+@keyframes flicker{
+0%,18%,22%,25%,53%,57%,100%{opacity:1;}
+20%,24%,55%{opacity:0.86;}
+}
+
+@keyframes shadowMove{
+0%{transform:translateX(-100%);}
+100%{transform:translateX(600%);}
+}
+
+@keyframes pulse{
+0%{opacity:0.4;}
+50%{opacity:1;}
+100%{opacity:0.4;}
+}
+
+@keyframes titleReveal{
+0%{
+opacity:0;
+letter-spacing:40px;
+filter:blur(15px);
+}
+100%{
+opacity:1;
+letter-spacing:10px;
+filter:blur(0);
+}
+}
+
+@keyframes fadeIn{
+0%{opacity:0;}
+100%{opacity:1;}
+}
+
+@keyframes shake{
+0%{transform:translate(0);}
+20%{transform:translate(-10px,5px);}
+40%{transform:translate(10px,-5px);}
+60%{transform:translate(-8px,4px);}
+80%{transform:translate(8px,-4px);}
+100%{transform:translate(0);}
+}
+
+.lowHp{
+animation:danger 1s infinite;
+}
+
+@keyframes danger{
+0%{box-shadow:inset 0 0 0px rgba(120,0,0,0);}
+50%{box-shadow:inset 0 0 120px rgba(120,0,0,0.4);}
+100%{box-shadow:inset 0 0 0px rgba(120,0,0,0);}
+}
+
+@media(max-width:768px){
+.title{
+font-size:80px;
+}
+
+.roomNumber{
+font-size:120px;
+right:20px;
+}
+
+.questionBox{
+width:95%;
+padding:35px;
+}
+
+.question{
+font-size:24px;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= OPENING ================= -->
+
+<section id="opening" class="screen">
+<div class="bg"></div>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="flicker"></div>
+<div class="shadowMove"></div>
+<div class="bloodFlash" id="bloodFlash"></div>
+
+<div class="mainContent">
+<div class="roomNumber">213</div>
+
+<h1 class="title">ROOM 213</h1>
+<div class="bloodLine"></div>
+
+<p class="subtitle">DON'T ANSWER INCORRECTLY.</p>
+
+<div class="btns">
+<button class="startBtn" onclick="startGame()">START GAME</button>
+<button class="howBtn" onclick="showRules()">HOW TO PLAY</button>
+</div>
+
+<p class="footer">Best played alone at night.</p>
+</div>
+</section>
+
+<!-- ================= INTRO ================= -->
+
+<section id="intro" class="screen hidden">
+<h1 class="timeText">02:13 AM</h1>
+<p class="storyText" id="storyText"></p>
+</section>
+
+<!-- ================= GAME ================= -->
+
+<section id="game" class="screen hidden">
+<div class="gameBg"></div>
+<div class="gameOverlay"></div>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="flicker"></div>
+
+<div class="gameContainer">
+<div class="topBar">
+<div class="hp" id="hp">/// /// ///</div>
+<div class="timer" id="timer">01:30</div>
+</div>
+
+<div class="questionBox">
+<div class="question" id="question">...</div>
+<div class="answers" id="answers"></div>
+</div>
+
+<div class="disturbance" id="disturbance">I CAN SEE YOU.</div>
+</div>
+</section>
+
+<!-- ================= ENDING ================= -->
+
+<section id="ending" class="screen hidden">
+<h1 class="endTitle" id="endTitle"></h1>
+<p class="endText" id="endText"></p>
+<button class="restartBtn" onclick="location.reload()">PLAY AGAIN</button>
+</section>
+
+<script>
+const opening = document.getElementById('opening');
+const intro = document.getElementById('intro');
+const game = document.getElementById('game');
+const ending = document.getElementById('ending');
+const bloodFlash = document.getElementById('bloodFlash');
+const storyText = document.getElementById('storyText');
+const hpText = document.getElementById('hp');
+const timerText = document.getElementById('timer');
+const questionText = document.getElementById('question');
+const answersDiv = document.getElementById('answers');
+const disturbance = document.getElementById('disturbance');
+const endTitle = document.getElementById('endTitle');
+const endText = document.getElementById('endText');
+
+let hp = 3;
+let currentQuestion = 0;
+let score = 0;
+let timer = 90;
+let timerInterval;
+
+const questions = [
+{
+question:'Aku memiliki kota tanpa rumah. Siapakah aku?',
+answers:['Peta','Mimpi','Langit','Bayangan'],
+correct:'Peta'
+},
+{
+question:'Semakin banyak kau mengambilku, semakin besar yang kutinggalkan.',
+answers:['Lubang','Waktu','Hujan','Kegelapan'],
+correct:'Lubang'
+},
+{
+question:'Aku selalu mengikutimu, namun lenyap saat malam gelap total.',
+answers:['Bayangan','Takut','Angin','Darah'],
+correct:'Bayangan'
+},
+{
+question:'Jika pintu terbuka, apakah kau akan keluar?',
+answers:['YES','NO','LOOK BEHIND YOU','DON\'T MOVE'],
+correct:'NO'
+},
+{
+question:'Siapa yang sebenarnya terjebak?',
+answers:['YOU','THEM','IT','NO ONE'],
+correct:'YOU'
+},
+{
+question:'Aku hidup tanpa bernapas.',
+answers:['Api','Ikan','Kertas','Debu'],
+correct:'Ikan'
+},
+{
+question:'Apa yang selalu melihatmu namun tak punya mata?',
+answers:['Cermin','Kegelapan','Jendela','Kamera'],
+correct:'Cermin'
+}
+];
+
+let selectedQuestions = [];
+
+function showRules(){
+alert('Jawab 5 pertanyaan misterius.\nJika HP habis, kau gagal keluar dari ROOM 213.');
+}
+
+function startGame(){
+
+bloodFlash.style.transition='0.4s';
+bloodFlash.style.opacity='1';
+
+document.body.style.animation='shake 0.4s';
+
+setTimeout(()=>{
+opening.style.opacity='0';
+opening.style.transition='1.5s';
+},500);
+
+setTimeout(()=>{
+opening.classList.add('hidden');
+intro.classList.remove('hidden');
+playIntro();
+},2000);
+}
+
+function playIntro(){
+const text = 'Kau terbangun di kamar yang bukan milikmu. Pintu terkunci. Dan seseorang sedang menunggumu menjawab.';
+let i = 0;
+
+const typing = setInterval(()=>{
+storyText.style.opacity='1';
+storyText.innerHTML += text.charAt(i);
+i++;
+
+if(i >= text.length){
+clearInterval(typing);
+
+setTimeout(()=>{
+intro.classList.add('hidden');
+startQuiz();
+},3500);
+}
+},45);
+}
+
+function startQuiz(){
+game.classList.remove('hidden');
+
+selectedQuestions = [...questions]
+.sort(()=>Math.random()-0.5)
+.slice(0,5);
+
+startTimer();
+loadQuestion();
+}
+
+function startTimer(){
+timerInterval = setInterval(()=>{
+timer--;
+
+let minutes = Math.floor(timer/60);
+let seconds = timer % 60;
+
+if(seconds < 10){
+seconds = '0'+seconds;
+}
+
+timerText.innerHTML = `${minutes}:${seconds}`;
+
+if(timer <= 20){
+timerText.style.color = 'darkred';
+}
+
+if(timer <= 0){
+loseGame();
+}
+},1000);
+}
+
+function loadQuestion(){
+const q = selectedQuestions[currentQuestion];
+
+questionText.innerHTML = q.question;
+answersDiv.innerHTML = '';
+
+q.answers.forEach(answer=>{
+const btn = document.createElement('button');
+btn.classList.add('answerBtn');
+btn.innerHTML = '> '+answer;
+
+btn.onclick = ()=>checkAnswer(answer);
+
+answersDiv.appendChild(btn);
+});
+
+randomDisturbance();
+}
+
+function checkAnswer(answer){
+const q = selectedQuestions[currentQuestion];
+
+if(answer === q.correct){
+score++;
+flashEffect('rgba(0,120,0,0.3)');
+}
+else{
+hp--;
+updateHP();
+flashEffect('rgba(120,0,0,0.5)');
+
+if(hp === 1){
+document.body.classList.add('lowHp');
+}
+
+if(hp <= 0){
+loseGame();
+return;
+}
+}
+
+currentQuestion++;
+
+if(currentQuestion >= selectedQuestions.length){
+winGame();
+}
+else{
+setTimeout(loadQuestion,700);
+}
+}
+
+function updateHP(){
+if(hp === 2){
+hpText.innerHTML = '/// ///';
+}
+
+if(hp === 1){
+hpText.innerHTML = '///';
+}
+
+if(hp === 0){
+hpText.innerHTML = '';
+}
+}
+
+function flashEffect(color){
+const flash = document.createElement('div');
+flash.style.position='fixed';
+flash.style.top='0';
+flash.style.left='0';
+flash.style.width='100%';
+flash.style.height='100%';
+flash.style.background=color;
+flash.style.zIndex='999';
+flash.style.opacity='0.7';
+flash.style.pointerEvents='none';
+flash.style.transition='0.5s';
+
+document.body.appendChild(flash);
+
+setTimeout(()=>{
+flash.style.opacity='0';
+},50);
+
+setTimeout(()=>{
+flash.remove();
+},500);
+}
+
+function randomDisturbance(){
+const messages = [
+'I CAN SEE YOU.',
+'DON\'T LOOK BEHIND YOU.',
+'SOMEONE IS WATCHING.',
+'WHY ARE YOU STILL HERE?',
+'DON\'T FAIL AGAIN.'
+];
+
+if(Math.random() > 0.5){
+const randomMsg = messages[Math.floor(Math.random()*messages.length)];
+
+disturbance.innerHTML = randomMsg;
+disturbance.style.opacity='1';
+
+setTimeout(()=>{
+disturbance.style.opacity='0';
+},1800);
+}
+}
+
+function winGame(){
+clearInterval(timerInterval);
+
+game.classList.add('hidden');
+ending.classList.remove('hidden');
+
+endTitle.innerHTML = 'ESCAPED';
+endText.innerHTML = 'Pintu perlahan terbuka. Koridor di luar gelap total. Namun permainan belum benar-benar selesai.';
+}
+
+function loseGame(){
+clearInterval(timerInterval);
+
+game.classList.add('hidden');
+ending.classList.remove('hidden');
+
+endTitle.innerHTML = 'YOU FAILED';
+endText.innerHTML = 'Lampu mati total. Suara langkah mendekat dari belakangmu. Kini giliranmu menjaga ROOM 213.';
+}
+</script>
+
+</body>
+</html>
